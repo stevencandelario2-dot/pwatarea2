@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 7 - Menú Desplegable</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f6f7; margin:0; }
+        nav { background-color: #2c3e50; padding: 10px 20px; }
+        ul { list-style: none; padding: 0; margin: 0; display: flex; }
+        li { position: relative; }
+        .menu-btn { color: white; padding: 15px 20px; display: block; cursor: pointer; user-select: none; }
+        .menu-btn:hover { background-color: #34495e; }
+        .submenu { display: none; position: absolute; background-color: #34495e; top: 100%; left: 0; min-width: 150px; flex-direction: column; }
+        .submenu a { color: white; text-decoration: none; padding: 10px 20px; display: block; border-bottom: 1px solid #2c3e50; }
+        .submenu a:hover { background-color: #1abc9c; }
+        .mostrar { display: flex !important; }
+        .nav-back { display: block; padding: 20px; text-decoration: none; color: #3498db; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li>
+                <div class="menu-btn" onclick="toggleMenu('sub1')">Servicios ▼</div>
+                <div class="submenu" id="sub1">
+                    <a href="#">Desarrollo Web</a>
+                    <a href="#">Bases de Datos</a>
+                </div>
+            </li>
+            <li>
+                <div class="menu-btn" onclick="toggleMenu('sub2')">Proyectos ▼</div>
+                <div class="submenu" id="sub2">
+                    <a href="#">Juego 3D</a>
+                    <a href="#">App Predictiva</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+    <a href="index.html" class="nav-back">← Volver al Menú Principal</a>
+
+    <script>
+        function toggleMenu(id) {
+            const submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => {
+                if (menu.id !== id) menu.classList.remove('mostrar');
+            });
+            document.getElementById(id).classList.toggle('mostrar');
+        }
+        
+        document.addEventListener('click', function(event) {
+            if (!event.target.classList.contains('menu-btn')) {
+                document.querySelectorAll('.submenu').forEach(menu => menu.classList.remove('mostrar'));
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5 - Validación de Formulario</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #ecf0f1; margin:0;}
+        form { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 300px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;}
+        button { width: 100%; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #2ecc71; }
+        #mensaje { color: #e74c3c; font-size: 0.9em; margin-bottom: 10px; text-align: center; display: none; }
+        .nav-back { position: absolute; top: 20px; left: 20px; text-decoration: none; color: #3498db; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="nav-back">← Volver al Menú</a>
+    <form id="miFormulario">
+        <h3>Registro</h3>
+        <div id="mensaje">Por favor, completa todos los campos.</div>
+        <input type="text" id="nombre" placeholder="Nombre completo">
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button type="submit">Enviar</button>
+    </form>
+
+    <script>
+        document.getElementById('miFormulario').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const mensaje = document.getElementById('mensaje');
+
+            if(nombre === '' || correo === '' || password === '') {
+                mensaje.style.display = 'block';
+                mensaje.style.color = '#e74c3c';
+                mensaje.innerText = 'Por favor, completa todos los campos.';
+            } else {
+                mensaje.style.display = 'block';
+                mensaje.style.color = '#27ae60';
+                mensaje.innerText = '¡Formulario enviado con éxito!';
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>

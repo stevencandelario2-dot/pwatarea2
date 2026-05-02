@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 8 - Carrusel</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #1e272e; margin:0;}
+        .carrusel { width: 500px; height: 300px; position: relative; overflow: hidden; border-radius: 10px; border: 5px solid #fff; }
+        img { width: 100%; height: 100%; object-fit: cover; }
+        .controles { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); }
+        button { background: rgba(0,0,0,0.5); color: white; border: none; padding: 15px; cursor: pointer; font-size: 1.2rem; }
+        button:hover { background: rgba(0,0,0,0.8); }
+        .nav-back { position: absolute; top: 20px; left: 20px; text-decoration: none; color: #0fb9b1; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="nav-back">← Volver al Menú</a>
+    <div class="carrusel">
+        <img id="imgCarrusel" src="https://picsum.photos/id/10/500/300" alt="Carrusel">
+        <div class="controles">
+            <button onclick="cambiarImagen(-1)">&#10094;</button>
+            <button onclick="cambiarImagen(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        const imagenes = [
+            "https://picsum.photos/id/10/500/300",
+            "https://picsum.photos/id/11/500/300",
+            "https://picsum.photos/id/12/500/300",
+            "https://picsum.photos/id/13/500/300"
+        ];
+        let indiceActual = 0;
+        const imgElement = document.getElementById('imgCarrusel');
+        let intervalo;
+
+        function mostrarImagen(indice) {
+            if (indice >= imagenes.length) indiceActual = 0;
+            if (indice < 0) indiceActual = imagenes.length - 1;
+            imgElement.src = imagenes[indiceActual];
+        }
+
+        function cambiarImagen(direccion) {
+            indiceActual += direccion;
+            mostrarImagen(indiceActual);
+            reiniciarIntervalo();
+        }
+
+        function reproducirAutomatico() {
+            indiceActual++;
+            mostrarImagen(indiceActual);
+        }
+
+        function reiniciarIntervalo() {
+            clearInterval(intervalo);
+            intervalo = setInterval(reproducirAutomatico, 3000);
+        }
+
+        intervalo = setInterval(reproducirAutomatico, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 9 - Temporizador</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #34495e; color: white; margin:0;}
+        .temporizador { font-size: 5rem; font-weight: bold; background: #2c3e50; padding: 20px 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .controles { margin-top: 20px; display: flex; gap: 10px; }
+        input { padding: 10px; font-size: 1.2rem; width: 100px; text-align: center; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; font-size: 1.2rem; background: #e67e22; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #d35400; }
+        .nav-back { position: absolute; top: 20px; left: 20px; text-decoration: none; color: #f1c40f; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="nav-back">← Volver al Menú</a>
+    <h2>Cuenta Regresiva</h2>
+    <div class="temporizador" id="pantalla">00:00</div>
+    <div class="controles">
+        <input type="number" id="inputSegundos" placeholder="Segundos" min="1">
+        <button onclick="iniciarTemporizador()">Iniciar</button>
+    </div>
+
+    <script>
+        let intervalo;
+        
+        function iniciarTemporizador() {
+            clearInterval(intervalo);
+            let tiempo = parseInt(document.getElementById('inputSegundos').value);
+            if (isNaN(tiempo) || tiempo <= 0) return;
+
+            const pantalla = document.getElementById('pantalla');
+
+            intervalo = setInterval(() => {
+                const minutos = Math.floor(tiempo / 60);
+                const segundos = tiempo % 60;
+                pantalla.innerText = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+                
+                if (tiempo <= 0) {
+                    clearInterval(intervalo);
+                    pantalla.innerText = "¡TIEMPO!";
+                }
+                tiempo--;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

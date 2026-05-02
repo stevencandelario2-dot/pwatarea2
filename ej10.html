@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 10 - Quiz de Desarrollo</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f3f4; display: flex; flex-direction: column; align-items: center; padding: 40px; margin:0;}
+        .quiz-container { background: white; padding: 30px; border-radius: 10px; width: 100%; max-width: 500px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .pregunta { margin-bottom: 20px; }
+        .opciones { list-style: none; padding: 0; }
+        .opciones li { margin-bottom: 10px; }
+        button { background: #8e44ad; color: white; border: none; padding: 12px 20px; font-size: 1rem; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 10px;}
+        button:hover { background: #732d91; }
+        #resultado { margin-top: 20px; font-size: 1.2rem; font-weight: bold; text-align: center; }
+        .nav-back { align-self: flex-start; margin-bottom: 20px; text-decoration: none; color: #8e44ad; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="nav-back">← Volver al Menú</a>
+    <div class="quiz-container">
+        <h2>Quiz de Lógica y Videojuegos</h2>
+        <div id="quiz-form">
+            <div class="pregunta">
+                <p>1. ¿Qué estructura de datos opera bajo el principio LIFO?</p>
+                <ul class="opciones">
+                    <li><input type="radio" name="p1" value="A"> A) Cola</li>
+                    <li><input type="radio" name="p1" value="B"> B) Pila</li>
+                    <li><input type="radio" name="p1" value="C"> C) Árbol</li>
+                </ul>
+            </div>
+            <div class="pregunta">
+                <p>2. En el motor Godot, ¿cuál es la unidad básica para construir una escena?</p>
+                <ul class="opciones">
+                    <li><input type="radio" name="p2" value="A"> A) Nodo</li>
+                    <li><input type="radio" name="p2" value="B"> B) Prefab</li>
+                    <li><input type="radio" name="p2" value="C"> C) Actor</li>
+                </ul>
+            </div>
+            <div class="pregunta">
+                <p>3. Un dálmata típico se caracteriza visualmente por:</p>
+                <ul class="opciones">
+                    <li><input type="radio" name="p3" value="A"> A) Pelaje completamente negro</li>
+                    <li><input type="radio" name="p3" value="B"> B) Manchas negras o marrones sobre fondo blanco</li>
+                    <li><input type="radio" name="p3" value="C"> C) Pelo muy largo y rizado</li>
+                </ul>
+            </div>
+            <button onclick="evaluarQuiz()">Ver Puntuación</button>
+        </div>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function evaluarQuiz() {
+            let puntaje = 0;
+            const respuestasCorrectas = { p1: 'B', p2: 'A', p3: 'B' };
+            const opcionesSeleccionadas = document.querySelectorAll('input[type="radio"]:checked');
+
+            if (opcionesSeleccionadas.length < 3) {
+                alert('Por favor, responde todas las preguntas.');
+                return;
+            }
+
+            opcionesSeleccionadas.forEach(opcion => {
+                if (opcion.value === respuestasCorrectas[opcion.name]) {
+                    puntaje++;
+                }
+            });
+
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.innerHTML = `Obtuviste ${puntaje} de 3 puntos.`;
+            resultadoDiv.style.color = puntaje === 3 ? '#27ae60' : '#e74c3c';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4 - Reloj Analógico</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #2c3e50; margin: 0; }
+        .reloj {
+            width: 300px;
+            height: 300px;
+            border: 15px solid #ecf0f1;
+            border-radius: 50%;
+            position: relative;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .centro {
+            width: 20px;
+            height: 20px;
+            background: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        .manecilla {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+        }
+        .hora { width: 8px; height: 80px; background: #333; margin-left: -4px; }
+        .minuto { width: 6px; height: 110px; background: #7f8c8d; margin-left: -3px; }
+        .segundo { width: 2px; height: 130px; background: #e74c3c; margin-left: -1px; }
+        .nav-back { position: absolute; top: 20px; left: 20px; text-decoration: none; color: #ecf0f1; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="nav-back">← Volver al Menú</a>
+    <div class="reloj">
+        <div class="centro"></div>
+        <div class="manecilla hora" id="hora"></div>
+        <div class="manecilla minuto" id="minuto"></div>
+        <div class="manecilla segundo" id="segundo"></div>
+    </div>
+
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+            const segundos = ahora.getSeconds();
+            const minutos = ahora.getMinutes();
+            const horas = ahora.getHours();
+
+            const gradosSegundos = ((segundos / 60) * 360);
+            const gradosMinutos = ((minutos / 60) * 360) + ((segundos/60)*6);
+            const gradosHoras = ((horas / 12) * 360) + ((minutos/60)*30);
+
+            document.getElementById('segundo').style.transform = `rotate(${gradosSegundos}deg)`;
+            document.getElementById('minuto').style.transform = `rotate(${gradosMinutos}deg)`;
+            document.getElementById('hora').style.transform = `rotate(${gradosHoras}deg)`;
+        }
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+    </script>
+</body>
+</html>
